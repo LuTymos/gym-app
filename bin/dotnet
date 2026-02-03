@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+# Redireciona qualquer comando para dentro do container da API
+docker exec -it gym-api dotnet "$@"

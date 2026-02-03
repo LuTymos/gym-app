@@ -1,0 +1,57 @@
+services:
+  # --- Banco de Dados (MySQL) ---
+  db:
+    image: mysql:8.0
+    container_name: gym-db
+    environment:
+      - MYSQL_ROOT_PASSWORD=GymApp@2026!
+      - MYSQL_DATABASE=GymDb
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysqlvolume:/var/lib/mysql
+    networks:
+      - gym-network
+
+  # --- Backend (ASP.NET Core) ---
+  api:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile.dev
+    container_name: gym-api
+    ports:
+      - "5000:8080"
+      - "5001:8081"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      # String de conexão ajustada para MySQL
+      - ConnectionStrings__DefaultConnection=Server=db;Port=3306;Database=GymDb;Uid=root;Pwd=GymApp@2026!;
+    volumes:
+      - ./backend:/app
+      - /app/obj
+      - /app/bin
+    depends_on:
+      - db
+    networks:
+      - gym-network
+
+  # --- Frontend (Angular) ---
+  client:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile.dev
+    container_name: gym-client
+    ports:
+      - "4200:4200"
+    volumes:
+      - ./frontend:/app
+      # - /app/node_modules
+    networks:
+      - gym-network
+
+volumes:
+  mysqlvolume:
+
+networks:
+  gym-network:
+    driver: bridge

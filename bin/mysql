@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+# Já conecta logado no banco 'GymDb' com a senha configurada no docker-compose
+docker exec -it gym-db mysql -uroot -pGymApp@2026! GymDb "$@"

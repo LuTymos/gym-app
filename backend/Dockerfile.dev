@@ -1,0 +1,11 @@
+# Usa a imagem SDK completa para desenvolvimento
+FROM mcr.microsoft.com/dotnet/sdk:8.0
+
+WORKDIR /app
+
+# Expõe as portas usadas pelo .NET 8+
+EXPOSE 8080
+EXPOSE 8081
+
+# O comando para rodar e observar mudanças
+ENTRYPOINT ["dotnet", "watch", "run", "--urls", "http://0.0.0.0:8080"]

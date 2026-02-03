@@ -1,0 +1,11 @@
+FROM node:20-alpine
+
+WORKDIR /app
+
+# Instala o Angular CLI globalmente no container
+RUN npm install -g @angular/cli
+
+EXPOSE 4200
+
+# O poll é necessário para o Docker no Windows/WSL perceber alterações de arquivo
+CMD ["ng", "serve", "--host", "0.0.0.0", "--poll", "2000"]

@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+# Redireciona comandos ng para o container do client
+docker exec -it gym-client ng "$@"

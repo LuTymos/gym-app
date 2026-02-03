@@ -1,0 +1,29 @@
+# --- .NET (Backend) ---
+# Ignora binários compilados apenas dentro da pasta backend
+backend/**/bin/
+backend/**/obj/
+# Ignora configurações locais (segurança)
+backend/appsettings.Development.json
+*.user
+
+# --- Angular (Frontend) ---
+frontend/node_modules/
+frontend/dist/
+frontend/.angular/
+frontend/.editorconfig
+frontend/.vscode/
+
+# --- IDEs e Editores ---
+.idea/
+.vscode/
+*.swp
+*.swo
+.vs/
+
+# --- OS Files ---
+.DS_Store
+Thumbs.db
+
+# --- Docker ---
+# Se você tiver mounts locais de banco de dados que não sejam volumes nomeados
+mysql-data/
